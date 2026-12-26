@@ -1,0 +1,84 @@
+{
+  "source_file": "data\\UserBehavior.csv",
+  "raw_rows": 1048576,
+  "raw_columns": [
+    "user_id",
+    "item_id",
+    "category_id",
+    "behavior_type",
+    "timestamp",
+    "datetime"
+  ],
+  "checks": {
+    "missing_values": {
+      "user_id": 0,
+      "item_id": 0,
+      "category_id": 0,
+      "behavior_type": 0,
+      "timestamp": 0
+    },
+    "bad_width_rows": 0,
+    "invalid_user_id": 0,
+    "invalid_item_id": 0,
+    "invalid_category_id": 0,
+    "invalid_timestamp": 0,
+    "invalid_behavior_type": 0,
+    "window_start": "2017-11-25 00:00:00",
+    "window_end": "2017-12-04 00:00:00",
+    "out_of_window_before": 494,
+    "out_of_window_after": 17,
+    "out_of_window_total": 511,
+    "exact_duplicate_rows": 0,
+    "window_dedup_window_sec": 300,
+    "window_dedup_key": [
+      "user_id",
+      "item_id",
+      "behavior_type"
+    ],
+    "window_duplicate_rows": 57963
+  },
+  "removed": {
+    "invalid_rows": 0,
+    "out_of_window_rows": 511,
+    "exact_duplicate_rows": 0,
+    "window_duplicate_rows": 57963
+  },
+  "valid_rows": 990102,
+  "identity_ok": true,
+  "identity_equation": "raw_rows = valid_rows + invalid_rows + out_of_window_rows + exact_duplicate_rows + window_duplicate_rows",
+  "after_cleaning": {
+    "rows": 990102,
+    "users": 10202,
+    "items": 412219,
+    "categories": 5856,
+    "date_min": "2017-11-25",
+    "date_max": "2017-12-03",
+    "days": 9,
+    "behavior_counts": {
+      "pv": 881815,
+      "cart": 57749,
+      "fav": 29353,
+      "buy": 21185
+    }
+  },
+  "sensitivity": {
+    "window_sec_600": {
+      "window_duplicate_rows": 74954,
+      "valid_rows_if_600": 973111
+    }
+  },
+  "timings_sec": {
+    "read": 0.123,
+    "validate": 0.11,
+    "window_filter": 0.071,
+    "dedup_exact": 0.266,
+    "dedup_window": 0.794,
+    "build": 1.163,
+    "total": 2.688
+  },
+  "versions": {
+    "python": "3.12.14",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}

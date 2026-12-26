@@ -5,10 +5,11 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# 原始数据集（体积大，不入库；见 data/README.md）
+# 原始数据集与清洗产物（体积大，不入库；见 data/README.md）
 data/*.csv
 data/*.7z
 data/*.zip
+data/processed/
 
 # 本地工具与参考资料
 .memsearch/
