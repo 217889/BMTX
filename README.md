@@ -20,10 +20,12 @@
 │   ├── extract_dataset.py # 解压 UserBehavior.7z
 │   ├── profile_raw_data.py# 原始数据画像
 │   ├── clean_data.py      # Phase 2 清洗与质量校验（输出 reports/）
-│   └── analyze.py         # Phase 3 用户行为指标（输出 reports/analysis/）
-├── tests/                 # pytest 单元测试（test_clean.py / test_analysis.py 等）
+│   ├── analyze.py         # Phase 3 用户行为指标（输出 reports/analysis/）
+│   └── rfm.py             # Phase 4 RFM 分群与 KMeans 建模（输出 reports/rfm/）
+├── tests/                 # pytest 单元测试（test_clean.py / test_analysis.py / test_rfm.py）
 ├── reports/               # 质量报告（quality_report.json / data_quality_report.md）
-│   └── analysis/          # Phase 3 指标 CSV、overview.json、summary.md
+│   ├── analysis/          # Phase 3 指标 CSV、overview.json、summary.md
+│   └── rfm/               # Phase 4 RFM 用户表、分群/聚类汇总、overview.json、summary.md
 ├── docs/                  # 方案与设计文档
 ├── requirements.txt       # 依赖（顶层固定版本）
 ├── requirements-lock.txt  # 完整依赖锁
@@ -48,7 +50,10 @@
 # 5. 用户行为分析（生成 reports/analysis/ 下的 CSV、overview.json、summary.md）
 .\.venv\Scripts\python.exe scripts\analyze.py
 
-# 6. 运行测试
+# 6. RFM 分群与建模（生成 reports/rfm/ 下的用户表、汇总、overview.json、summary.md）
+.\.venv\Scripts\python.exe scripts\rfm.py
+
+# 7. 运行测试
 .\.venv\Scripts\python.exe -m pytest tests -q
 ```
 
@@ -80,6 +85,33 @@
 
 口径：漏斗为「用户级累计漏斗」（同时完成前 k 步行为的去重用户数，因原始数据无 session_id），另用「首次行为时间顺序」做时序校验；DAU / WAU / 留存均基于清洗后数据；cohort 的 c+1 或 c+7 超出数据范围时标记 immature 并留空。
 
+## 客户 RFM 分群与建模（Phase 4）
+
+RFM 分群对象为有购买行为的 **7,000 名用户**（未购买 3,202 人不参与 RFM，单列为潜在/未转化用户池）。输出在 `reports/rfm/`（`user_rfm.csv` 7,000 行、`segment_summary.csv`、`cluster_summary.csv`、`k_selection.csv`、`overview.json`、`summary.md`）。
+
+口径：
+
+- R = 距截止日（2017-12-03）最近一次购买的天数，当天购买为 0；
+- F = 购买事件次数；
+- M = 行为价值加权分 `pv×1 + fav×2 + cart×3 + buy×5`（数据无金额字段，作为消费价值代理）；
+- 打分：R/F/M 按用户分位数 `rank(pct)` 映射 1~5 分（R 越近分越高）；每维 ≥4 记「高」、<4 记「低」，按经典 RFM 四象限 × 价值高低分 8 类；
+- 建模：`R、log1p(F)、log1p(M)` 标准化后 KMeans（k=2..6，轮廓系数选 k，random_state=42）。
+
+8 类客户价值分群（占购买用户比例）：
+
+| 分群 | 用户数 | 占比 | 平均 R（天） | 平均 F（次） | 平均 M |
+|---|---|---|---|---|---|
+| 重要价值客户 | 933 | 13.3% | 0.33 | 6.79 | 242.84 |
+| 重要保持客户 | 702 | 10.0% | 3.60 | 5.03 | 236.55 |
+| 重要发展客户 | 346 | 4.9% | 0.46 | 1.59 | 221.02 |
+| 重要挽留客户 | 810 | 11.6% | 4.56 | 1.42 | 218.70 |
+| 一般价值客户 | 811 | 11.6% | 0.43 | 4.41 | 81.19 |
+| 一般保持客户 | 531 | 7.6% | 3.51 | 3.90 | 85.91 |
+| 一般发展客户 | 1,102 | 15.7% | 0.48 | 1.50 | 61.82 |
+| 一般挽留客户 | 1,765 | 25.2% | 4.62 | 1.32 | 66.31 |
+
+KMeans 最优 k=3（silhouette = 0.3194），3 个聚类画像：高频高价值簇 2,394 人（平均 R=1.23、F=5.51、M=207.18）、近期低购簇 2,520 人（R=1.23、F=1.81、M=69.47）、较久未购簇 2,086 人（R=5.53、F=1.65、M=130.31）。
+
 ## 数据集
 
 - 规模：1,048,576 行 × 6 列，无表头
@@ -93,7 +125,7 @@
 - [x] Phase 0/1：环境准备、数据集下载与画像
 - [x] Phase 2：数据清洗与质量校验
 - [x] Phase 3：用户行为分析
-- [ ] Phase 4：RFM 分群与建模
+- [x] Phase 4：RFM 分群与建模
 - [ ] Phase 5：可视化与报告
 - [ ] Phase 6：交付与复盘
 
