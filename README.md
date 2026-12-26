@@ -9,6 +9,7 @@
 - 可视化：matplotlib 3.11.2、seaborn 0.13.2
 - 建模：scikit-learn 1.10.0
 - 交互分析：Jupyter Notebook 7.7.0
+- 报告生成：python-docx 1.2.0（Markdown → Word 报告）
 
 ## 目录结构
 
@@ -23,13 +24,16 @@
 │   ├── analyze.py         # Phase 3 用户行为指标（输出 reports/analysis/）
 │   ├── rfm.py             # Phase 4 RFM 分群与 KMeans 建模（输出 reports/rfm/）
 │   └── visualize.py       # Phase 5 可视化（输出 reports/figures/ 10 张图 + manifest.json）
+│   └── build_report_docx.py # Phase 6 把实训报告 Markdown 转成 Word（按模板格式）
 ├── notebooks/             # Phase 5 交互探索笔记本（01_交互探索分析.ipynb）
-├── tests/                 # pytest 单元测试（test_clean / test_analysis / test_rfm / test_visualize）
+├── tests/                 # pytest 单元测试（test_clean / test_analysis / test_rfm / test_visualize / test_docx_report）
+├── experiments/           # 过程实验（ai_model_compare：同任务双模型对比）
 ├── reports/               # 质量报告（quality_report.json / data_quality_report.md）
 │   ├── analysis/          # Phase 3 指标 CSV、overview.json、summary.md
 │   ├── rfm/               # Phase 4 RFM 用户表、分群/聚类汇总、overview.json、summary.md
 │   ├── figures/           # Phase 5 可视化 PNG（01~10）与 manifest.json
-│   └── 实训报告.md         # Phase 5 实训报告（按模板撰写，含附录 A–D）
+│   ├── 实训报告.md         # 实训报告 Markdown（按模板撰写，含附录 A–D）
+│   └── 实训报告.docx       # Phase 6 Word 版报告（由 build_report_docx.py 生成）
 ├── docs/                  # 方案与设计文档
 ├── requirements.txt       # 依赖（顶层固定版本）
 ├── requirements-lock.txt  # 完整依赖锁
@@ -60,7 +64,10 @@
 # 7. 可视化（生成 reports/figures/ 下 10 张 PNG 与 manifest.json）
 .\.venv\Scripts\python.exe scripts\visualize.py
 
-# 8. 运行测试（全量 31 项）
+# 8. 生成 Word 版实训报告（reports/实训报告.docx）
+.\.venv\Scripts\python.exe scripts\build_report_docx.py
+
+# 9. 运行测试（全量 32 项）
 .\.venv\Scripts\python.exe -m pytest tests -q
 ```
 
@@ -69,6 +76,13 @@
 - `scripts/visualize.py` 读取 `reports/analysis/` 与 `reports/rfm/` 的 CSV，生成 `reports/figures/` 下 10 张图（manifest.json 记录清单）：01 行为分布、02 日活跃趋势、03 留存、04 漏斗、05 时段分布、06 Top 类目、07 8 类 RFM 分群、08 分群画像气泡、09 K 值选择、10 KMeans 聚类画像。
 - `notebooks/01_交互探索分析.ipynb`：交互核验行为分布与漏斗、分群热力图、R×F 交叉表与 KMeans 画像（已执行，含输出）。
 - `reports/实训报告.md`：按模板撰写，含 §4.7 指标表、§4.9 问题与解决、§5 实训小结（≥1500 字）、附录 A–D（E1–E6 过程证据清单、AI 交互记录、里程碑记录、审查测试记录）。
+
+## 交付与复盘（Phase 6）
+
+- **双模型对比实验**：`experiments/ai_model_compare/`（`task.md` 同一提示词、`solutions/` 两模型原样代码、`test_task.py` 8 个隐藏用例、`result.md` 结果）。结论：两者均 8/8 隐藏测试、3/3 自写测试；DeepSeek-V4.1-Flash 的代码更防御，Kimi-K3.1-Pro-A 更精简；模型自写测试需人审。
+- **Word 版报告**：`reports/实训报告.docx`，由 `scripts/build_report_docx.py` 从 Markdown 生成——A4、页边距 2cm、正文宋体小四 12pt、1.5 倍行距、表格五号并重复表头、图片居中带题注、页脚页码。
+- **过程证据**：`docs/过程证据截图指引.md` 逐项列出 E1–E6 的截图网址、必须入镜内容与命名；截图后按 `E编号-序号-说明.png` 贴入 Word 报告附录 A。
+- **版本**：`v1.0.0`（GitHub tag + Releases，最终交付版本）。
 
 ## 数据清洗规则（Phase 2）
 
@@ -140,7 +154,7 @@ KMeans 最优 k=3（silhouette = 0.3194），3 个聚类画像：高频高价值
 - [x] Phase 3：用户行为分析
 - [x] Phase 4：RFM 分群与建模
 - [x] Phase 5：可视化与报告
-- [ ] Phase 6：交付与复盘
+- [x] Phase 6：交付与复盘（双模型对比、Word 报告、v1.0.0）
 
 ## 协作约定
 
