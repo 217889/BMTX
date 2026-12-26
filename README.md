@@ -21,11 +21,15 @@
 │   ├── profile_raw_data.py# 原始数据画像
 │   ├── clean_data.py      # Phase 2 清洗与质量校验（输出 reports/）
 │   ├── analyze.py         # Phase 3 用户行为指标（输出 reports/analysis/）
-│   └── rfm.py             # Phase 4 RFM 分群与 KMeans 建模（输出 reports/rfm/）
-├── tests/                 # pytest 单元测试（test_clean.py / test_analysis.py / test_rfm.py）
+│   ├── rfm.py             # Phase 4 RFM 分群与 KMeans 建模（输出 reports/rfm/）
+│   └── visualize.py       # Phase 5 可视化（输出 reports/figures/ 10 张图 + manifest.json）
+├── notebooks/             # Phase 5 交互探索笔记本（01_交互探索分析.ipynb）
+├── tests/                 # pytest 单元测试（test_clean / test_analysis / test_rfm / test_visualize）
 ├── reports/               # 质量报告（quality_report.json / data_quality_report.md）
 │   ├── analysis/          # Phase 3 指标 CSV、overview.json、summary.md
-│   └── rfm/               # Phase 4 RFM 用户表、分群/聚类汇总、overview.json、summary.md
+│   ├── rfm/               # Phase 4 RFM 用户表、分群/聚类汇总、overview.json、summary.md
+│   ├── figures/           # Phase 5 可视化 PNG（01~10）与 manifest.json
+│   └── 实训报告.md         # Phase 5 实训报告（按模板撰写，含附录 A–D）
 ├── docs/                  # 方案与设计文档
 ├── requirements.txt       # 依赖（顶层固定版本）
 ├── requirements-lock.txt  # 完整依赖锁
@@ -53,9 +57,18 @@
 # 6. RFM 分群与建模（生成 reports/rfm/ 下的用户表、汇总、overview.json、summary.md）
 .\.venv\Scripts\python.exe scripts\rfm.py
 
-# 7. 运行测试
+# 7. 可视化（生成 reports/figures/ 下 10 张 PNG 与 manifest.json）
+.\.venv\Scripts\python.exe scripts\visualize.py
+
+# 8. 运行测试（全量 31 项）
 .\.venv\Scripts\python.exe -m pytest tests -q
 ```
+
+## 可视化与报告（Phase 5）
+
+- `scripts/visualize.py` 读取 `reports/analysis/` 与 `reports/rfm/` 的 CSV，生成 `reports/figures/` 下 10 张图（manifest.json 记录清单）：01 行为分布、02 日活跃趋势、03 留存、04 漏斗、05 时段分布、06 Top 类目、07 8 类 RFM 分群、08 分群画像气泡、09 K 值选择、10 KMeans 聚类画像。
+- `notebooks/01_交互探索分析.ipynb`：交互核验行为分布与漏斗、分群热力图、R×F 交叉表与 KMeans 画像（已执行，含输出）。
+- `reports/实训报告.md`：按模板撰写，含 §4.7 指标表、§4.9 问题与解决、§5 实训小结（≥1500 字）、附录 A–D（E1–E6 过程证据清单、AI 交互记录、里程碑记录、审查测试记录）。
 
 ## 数据清洗规则（Phase 2）
 
@@ -126,7 +139,7 @@ KMeans 最优 k=3（silhouette = 0.3194），3 个聚类画像：高频高价值
 - [x] Phase 2：数据清洗与质量校验
 - [x] Phase 3：用户行为分析
 - [x] Phase 4：RFM 分群与建模
-- [ ] Phase 5：可视化与报告
+- [x] Phase 5：可视化与报告
 - [ ] Phase 6：交付与复盘
 
 ## 协作约定
