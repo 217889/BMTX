@@ -1,0 +1,44 @@
+{
+  "figures": [
+    {
+      "file": "01_behavior_distribution.png",
+      "title": "行为分布"
+    },
+    {
+      "file": "02_daily_active.png",
+      "title": "DAU 与新增用户趋势"
+    },
+    {
+      "file": "03_retention.png",
+      "title": "首活 cohort 留存"
+    },
+    {
+      "file": "04_funnel.png",
+      "title": "用户级漏斗"
+    },
+    {
+      "file": "05_hourly_distribution.png",
+      "title": "24 小时事件分布"
+    },
+    {
+      "file": "06_top_categories.png",
+      "title": "购买 Top10 类目"
+    },
+    {
+      "file": "07_rfm_segments.png",
+      "title": "RFM 8 类分群规模"
+    },
+    {
+      "file": "08_segment_profile.png",
+      "title": "RFM 分群画像"
+    },
+    {
+      "file": "09_kmeans_selection.png",
+      "title": "KMeans k 选择"
+    },
+    {
+      "file": "10_cluster_profile.png",
+      "title": "KMeans 聚类画像"
+    }
+  ]
+}
