@@ -1,0 +1,7 @@
+funnel,step,step_name,users,step_rate,total_rate
+pv_cart_buy,1,pv,10169,1.0,1.0
+pv_cart_buy,2,cart,7636,0.75091,0.75091
+pv_cart_buy,3,buy,5513,0.721975,0.542138
+pv_fav_buy,1,pv,10169,1.0,1.0
+pv_fav_buy,2,fav,4053,0.398564,0.398564
+pv_fav_buy,3,buy,2911,0.718233,0.286262
