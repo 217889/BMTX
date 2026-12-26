@@ -1,0 +1,45 @@
+{
+  "events": 990102,
+  "users": 10202,
+  "items": 412219,
+  "categories": 5856,
+  "date_min": "2017-11-25",
+  "date_max": "2017-12-03",
+  "days": 9,
+  "behavior_users": {
+    "pv": 10169,
+    "fav": 4070,
+    "cart": 7665,
+    "buy": 7000
+  },
+  "funnel_pv_cart_buy": {
+    "pv_users": 10169,
+    "pv_cart_users": 7636,
+    "pv_cart_buy_users": 5513,
+    "pv_to_cart_rate": 0.75091,
+    "cart_to_buy_rate": 0.721975,
+    "pv_to_buy_rate": 0.542138,
+    "ordered_ratio": 0.598585
+  },
+  "funnel_pv_fav_buy": {
+    "pv_users": 10169,
+    "pv_fav_users": 4053,
+    "pv_fav_buy_users": 2911,
+    "pv_to_fav_rate": 0.398564,
+    "fav_to_buy_rate": 0.718233,
+    "pv_to_buy_rate": 0.286262
+  },
+  "ordered_funnel": {
+    "pv_cart_buy": {
+      "users_with_all_steps": 5513,
+      "ordered_users": 3300
+    },
+    "pv_fav_buy": {
+      "users_with_all_steps": 2911,
+      "ordered_users": 1530
+    }
+  },
+  "peak_hour": 21,
+  "peak_hour_events": 82558,
+  "elapsed_sec": 1.514
+}

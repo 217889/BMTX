@@ -19,9 +19,11 @@
 ├── scripts/               # 数据处理脚本
 │   ├── extract_dataset.py # 解压 UserBehavior.7z
 │   ├── profile_raw_data.py# 原始数据画像
-│   └── clean_data.py      # Phase 2 清洗与质量校验（输出 reports/）
-├── tests/                 # pytest 单元测试（test_clean.py 等）
+│   ├── clean_data.py      # Phase 2 清洗与质量校验（输出 reports/）
+│   └── analyze.py         # Phase 3 用户行为指标（输出 reports/analysis/）
+├── tests/                 # pytest 单元测试（test_clean.py / test_analysis.py 等）
 ├── reports/               # 质量报告（quality_report.json / data_quality_report.md）
+│   └── analysis/          # Phase 3 指标 CSV、overview.json、summary.md
 ├── docs/                  # 方案与设计文档
 ├── requirements.txt       # 依赖（顶层固定版本）
 ├── requirements-lock.txt  # 完整依赖锁
@@ -43,7 +45,10 @@
 # 4. 数据清洗与质量校验（生成 data/processed/user_behavior_clean.csv 与 reports/）
 .\.venv\Scripts\python.exe scripts\clean_data.py
 
-# 5. 运行测试
+# 5. 用户行为分析（生成 reports/analysis/ 下的 CSV、overview.json、summary.md）
+.\.venv\Scripts\python.exe scripts\analyze.py
+
+# 6. 运行测试
 .\.venv\Scripts\python.exe -m pytest tests -q
 ```
 
@@ -58,6 +63,23 @@
 
 清洗结果：1,048,576 行 → 有效 990,102 行（剔除窗口外 511 行 + 窗口重复 57,963 行），恒等式成立，详见 `reports/data_quality_report.md`。
 
+## 用户行为分析（Phase 3）
+
+基于清洗后 990,102 条有效记录（10,202 用户、9 天）计算，输出在 `reports/analysis/`（`summary.md`、`overview.json` 与 7 张指标 CSV）。
+
+| 指标 | 结果 |
+|---|---|
+| 行为分布 | pv 881,815（89.1%）/ cart 57,749（5.8%）/ fav 29,353（3.0%）/ buy 21,185（2.1%） |
+| DAU | 前 7 日约 7,300–7,600；12-02 与 12-03 升至 10,019 / 10,016（数据边界特征，解读时留意） |
+| 新增用户 | 集中在 11-25（7,300 人），此后逐日递减，12-01 起无新增 |
+| 留存（首活日 cohort） | 仅 11-25、11-26 两个 cohort 的 7 日留存成熟（98.5% / 97.4%）；次日留存分别为 79.2% / 65.3% |
+| 漏斗（用户级累计） | pv 10,169 → 加购 7,636（75.1%）→ 购买 5,513（占加购 72.2%，占浏览 54.2%）；pv → 收藏 4,053（39.9%）→ 购买 2,911（71.8%） |
+| 时序漏斗校验 | 首次行为时间满足 pv≤cart≤buy 的 3,300 人；pv≤fav≤buy 的 1,530 人 |
+| 时段 | 21:00 高峰（82,558 条事件），19–23 时显著高于白天 |
+| Top 类目（按购买事件数） | 2735466、1464116、4145813、2885642、4801426 等 |
+
+口径：漏斗为「用户级累计漏斗」（同时完成前 k 步行为的去重用户数，因原始数据无 session_id），另用「首次行为时间顺序」做时序校验；DAU / WAU / 留存均基于清洗后数据；cohort 的 c+1 或 c+7 超出数据范围时标记 immature 并留空。
+
 ## 数据集
 
 - 规模：1,048,576 行 × 6 列，无表头
@@ -70,7 +92,7 @@
 
 - [x] Phase 0/1：环境准备、数据集下载与画像
 - [x] Phase 2：数据清洗与质量校验
-- [ ] Phase 3：用户行为分析
+- [x] Phase 3：用户行为分析
 - [ ] Phase 4：RFM 分群与建模
 - [ ] Phase 5：可视化与报告
 - [ ] Phase 6：交付与复盘
