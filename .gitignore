@@ -1,0 +1,21 @@
+# Python 虚拟环境与缓存
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# 原始数据集（体积大，不入库；见 data/README.md）
+data/*.csv
+data/*.7z
+data/*.zip
+
+# 本地工具与参考资料
+.memsearch/
+参考资料/
+
+# Word 临时锁文件
+~$*
+
+# 输出产物（中间结果）
+output/

@@ -1,0 +1,12 @@
+# 选题03 用户行为分析系统 —— 实训环境依赖（venv: .venv，Python 3.12）
+# 安装参考： .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.10.0
+PyYAML==6.0.5
+pytest==9.2.0
+py7zr==1.1.5
+notebook==7.7.0
+ipykernel==7.4.0
